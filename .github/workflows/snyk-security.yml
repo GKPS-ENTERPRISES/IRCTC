@@ -57,6 +57,7 @@ jobs:
         run: snyk monitor --file=rail_connect/pom.xml
 
       - name: Snyk IaC test and report
+        if: hashFiles('**/*.tf', '**/*.tf.json', '**/*.yaml', '**/*.yml', '**/*.json', '!**/.github/**') != ''
         run: snyk iac test --report
 
       - name: Build a Docker image
