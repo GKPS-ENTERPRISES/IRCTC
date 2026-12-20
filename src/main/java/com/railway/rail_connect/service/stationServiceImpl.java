@@ -4,7 +4,9 @@ import com.railway.rail_connect.Persistence.StationsPO;
 import com.railway.rail_connect.controller.stationService;
 import com.railway.rail_connect.dao.StationDAO;
 import com.railway.rail_connect.domain.stationInformation;
+import com.railway.rail_connect.domain.stationRequest;
 import com.railway.rail_connect.transformer.stationTransformer;
+import com.railway.rail_connect.validation.stationValidator;
 import jakarta.annotation.Resource;
 import jakarta.ws.rs.Path;
 import org.springframework.stereotype.Service;
@@ -22,6 +24,9 @@ public class stationServiceImpl implements stationService {
     @Resource
     private StationDAO stationDAO;
 
+    @Resource
+    private stationValidator stationValidator;
+
 
     @Override
     @Path("/stations")
@@ -35,5 +40,17 @@ public class stationServiceImpl implements stationService {
 
 
         return stationInformationList;
+    }
+
+    @Override
+    public stationInformation addStation(stationRequest request) {
+        if(request == null) {
+            return null;
+        }
+
+        stationValidator.validate(request);
+        StationsPO stationdetails= stationTransformer.toPO(request);
+        stationDAO.save(stationdetails);
+        return stationTransformer.toDomain(stationdetails);
     }
 }
