@@ -100,4 +100,12 @@ public class StationsPO {
     public LocalDate getCreatedAt() {
         return createdAt;
     }
+
+    public void setCreatedAt(LocalDate createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public void setActive(boolean active) {
+        isActive = active;
+    }
 }
