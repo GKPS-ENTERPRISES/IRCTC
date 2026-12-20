@@ -48,6 +48,8 @@ jobs:
         uses: snyk/actions/setup@806182742461562b67788a64410098c9d9b96adb
 
       - name: Snyk Code test
+        id: snyk-code-test
+        continue-on-error: true
         run: snyk code test --sarif > snyk-code.sarif
 
       - name: Snyk Open Source monitor (root Maven project)
@@ -66,6 +68,11 @@ jobs:
         run: snyk container monitor your/image-to-test --file=Dockerfile
 
       - name: Upload result to GitHub Code Scanning
+        if: always() && hashFiles('snyk-code.sarif') != ''
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: snyk-code.sarif
+
+      - name: Fail if Snyk Code test failed
+        if: steps.snyk-code-test.outcome == 'failure'
+        run: exit 1
