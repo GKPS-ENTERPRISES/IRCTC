@@ -53,9 +53,6 @@ jobs:
       - name: Snyk Open Source monitor (root Maven project)
         run: snyk monitor --file=pom.xml
 
-      - name: Snyk Open Source monitor (rail_connect Maven project)
-        run: snyk monitor --file=rail_connect/pom.xml
-
       - name: Snyk IaC test and report
         if: hashFiles('**/*.tf', '**/*.tf.json', '**/*.yaml', '**/*.yml', '**/*.json', '!**/.github/**') != ''
         run: snyk iac test --report
