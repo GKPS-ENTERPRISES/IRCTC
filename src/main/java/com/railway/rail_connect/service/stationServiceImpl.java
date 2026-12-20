@@ -36,4 +36,16 @@ public class stationServiceImpl implements stationService {
 
         return stationInformationList;
     }
+
+    @Override
+    public List<stationInformation> findStationByCode(String stationCode) {
+        if (stationCode == null || stationCode.isBlank()) {
+            return List.of();
+        }
+        return stationDAO.findByStationCode(stationCode)
+                .filter(StationsPO::isActive)
+                .map(stationTransformer::toDomain)
+                .map(List::of)
+                .orElseGet(List::of);
+    }
 }
